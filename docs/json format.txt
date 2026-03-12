@@ -1,0 +1,110 @@
+{
+  "IndustryType": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "name": "VARCHAR",
+    "description": "TEXT"
+  },
+  "PlantCapacity": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "industry_type_id": "INT, FOREIGN KEY → IndustryType.id",
+    "capacity_label": "VARCHAR",
+    "description": "TEXT"
+  },
+  "ProcessFlow": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "plant_capacity_id": "INT, FOREIGN KEY → PlantCapacity.id",
+    "step_number": "INT",
+    "step_name": "VARCHAR",
+    "description": "TEXT"
+  },
+  "Product": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "industry_type_id": "INT, FOREIGN KEY → IndustryType.id",
+    "name": "VARCHAR",
+    "description": "TEXT",
+    "image_url": "TEXT"
+  },
+  "ProductRecipe": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "product_id": "INT, FOREIGN KEY → Product.id",
+    "step_number": "INT",
+    "ingredient": "VARCHAR",
+    "quantity": "VARCHAR",
+    "unit": "VARCHAR",
+    "process_flow_step_id": "INT, FOREIGN KEY → ProcessFlow.id"
+  },
+  "Machine": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "process_flow_id": "INT, FOREIGN KEY → ProcessFlow.id",
+    "industry_type_id": "INT, FOREIGN KEY → IndustryType.id",
+    "name": "VARCHAR",
+    "type": "VARCHAR",
+    "model_number": "VARCHAR",
+    "output_capacity_kg_hr": "INT",
+    "power_kw": "DECIMAL",
+    "dimensions_mm": "VARCHAR",
+    "weight_kg": "DECIMAL",
+    "automation_level": "ENUM: Manual, Semi-Auto, Fully Auto",
+    "price_usd": "DECIMAL",
+    "material": "VARCHAR",
+    "control_type": "VARCHAR",
+    "image_url": "TEXT",
+    "video_url": "TEXT",
+    "spec_sheet_pdf_url": "TEXT",
+    "description": "TEXT"
+  },
+  "Manufacturer": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "name": "VARCHAR",
+    "country": "VARCHAR",
+    "website": "TEXT",
+    "email": "VARCHAR",
+    "phone": "VARCHAR",
+    "address": "TEXT",
+    "logo_url": "TEXT"
+  },
+  "MachineManufacturerMap": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "machine_id": "INT, FOREIGN KEY → Machine.id",
+    "manufacturer_id": "INT, FOREIGN KEY → Manufacturer.id"
+  },
+  "Inquiry": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "machine_id": "INT, FOREIGN KEY → Machine.id",
+    "user_name": "VARCHAR",
+    "user_email": "VARCHAR",
+    "user_phone": "VARCHAR",
+    "user_message": "TEXT",
+    "inquiry_status": "ENUM: New, In Progress, Resolved",
+    "timestamp": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+  },
+  "User": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "name": "VARCHAR",
+    "email": "VARCHAR",
+    "password_hash": "TEXT",
+    "role": "ENUM: Admin, Manufacturer, Viewer, Businessman",
+    "industry_focus": "VARCHAR",
+    "created_at": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+  },
+  "SearchHistory": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "user_id": "INT, FOREIGN KEY → User.id",
+    "search_term": "VARCHAR",
+    "filters_applied": "TEXT",
+    "timestamp": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+  },
+  "ComparisonList": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "user_id": "INT, FOREIGN KEY → User.id",
+    "machine_id": "INT, FOREIGN KEY → Machine.id"
+  },
+  "AIRecommendations": {
+    "id": "INT, PRIMARY KEY, AUTO_INCREMENT",
+    "user_id": "INT, FOREIGN KEY → User.id",
+    "industry_type_id": "INT, FOREIGN KEY → IndustryType.id",
+    "input_params": "TEXT",
+    "recommended_machine_ids": "TEXT",
+    "timestamp": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+  }
+}

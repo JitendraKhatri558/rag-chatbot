@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual Environment
+.venv/
+venv/
+
+# AI Models
+models/
+*.gguf
+*.bin
+*.dll
+*.pt
+
+# Vector DB
+chroma_db/
+
+# Logs
+logs/
+
+# IDE
+.idea/
+
+# Data
+*.pdf
+*.docx
+
+# OS
+.DS_Store
+Thumbs.db

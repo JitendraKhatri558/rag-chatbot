@@ -1,0 +1,2 @@
+
+PINECONE_API_KEY=pcsk_aFSb4_R9GsLYBpMX3geJjybv8xkqQYfvMe8u6bpt8J9uXDpgn8r3xD8QmGgNTQeLsmDpz
